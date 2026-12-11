@@ -38,7 +38,7 @@ export const KIND_LABEL = { edu: 'education', work: 'industry', oss: 'open sourc
 export const SpanSchema = z
   .object({
     id: z.string().regex(/^[a-z][a-z0-9-]*$/),
-    /** org.role in lowerCamelCase, e.g. wso2.seniorSoftwareEngineer */
+    /** org.role in lowerCamelCase, e.g. choreolabs.seniorSoftwareEngineer */
     name: z.string().regex(/^[a-z0-9]+\.[a-z][a-zA-Z]*$/, 'expected org.role in lowerCamelCase'),
     kind: SpanKindSchema,
     /** First month, inclusive. */
@@ -114,6 +114,8 @@ export type Profile = z.infer<typeof ProfileSchema>;
  * ------------------------------------------------------------------------- */
 
 const GH = 'https://github.com/';
+const CL = 'Choreo Labs (Formerly WSO2)';
+const OR = 'OpenRiti (Formerly OpenChoreo)';
 
 const posts = {
   cncf: {
@@ -154,8 +156,8 @@ const raw: z.input<typeof ProfileSchema> = {
   summary: 'I like finding out how things work, and then making them work better.',
   handles: { github: 'akila-i', linkedin: 'akila-i', medium: 'akila-i' },
   roles: [
-    { title: 'Senior Software Engineer', org: 'WSO2' },
-    { title: 'Maintainer', org: 'OpenChoreo', note: 'CNCF Sandbox', href: GH + 'openchoreo/openchoreo' },
+    { title: 'Senior Software Engineer', org: CL },
+    { title: 'Maintainer', org: OR, note: 'CNCF Sandbox', href: 'https://openriti.dev' },
   ],
   location: { city: 'Colombo', country: 'Sri Lanka', countryCode: 'LK', timeZone: 'Asia/Colombo', utcOffset: '+05:30' },
   labels: ['observability', 'kubernetes', 'platform-engineering', 'cilium', 'opentelemetry'],
@@ -179,7 +181,7 @@ const raw: z.input<typeof ProfileSchema> = {
     {
       name: 'platform-engineering',
       text: 'Internal developer platforms that give teams self-service golden paths from code to production, with CI/CD, observability and security built in.',
-      stack: ['OpenChoreo', 'Backstage', 'TypeScript', 'React'],
+      stack: ['OpenRiti', 'Backstage', 'TypeScript', 'React'],
     },
   ],
   writing: [posts.cncf, posts.cilium, posts.alerting, posts.gsoc, posts.azure],
@@ -202,12 +204,12 @@ const raw: z.input<typeof ProfileSchema> = {
     },
     {
       id: 'intern',
-      name: 'wso2.intern',
+      name: 'choreolabs.intern',
       kind: 'work',
       start: '2023-01',
       end: '2023-06',
-      summary: 'Internship at WSO2. Worked on automating Azure Sentinel deployment using Terraform modules at SRE team.',
-      attrs: { org: 'WSO2', stack: 'Terraform, Azure' },
+      summary: 'Internship at Choreo Labs. Worked on automating Azure Sentinel deployment using Terraform modules at SRE team.',
+      attrs: { org: CL, stack: 'Terraform, Azure' },
       highlights: [
         {
           what: 'Azure Sentinel and Azure Logic Apps with API connections, deployed with Terraform',
@@ -240,35 +242,35 @@ const raw: z.input<typeof ProfileSchema> = {
     },
     {
       id: 'se',
-      name: 'wso2.softwareEngineer',
+      name: 'choreolabs.softwareEngineer',
       kind: 'work',
       start: '2024-06',
       end: '2026-02',
       summary:
-        'Observability for WSO2’s Choreo SaaS platform, OpenSearch clusters with SSO dashboards, Fluent Bit pipelines, Kubernetes event logs and alerting.',
-      attrs: { org: 'WSO2', stack: 'OpenSearch, Fluent Bit, Prometheus, Helm', clouds: 'AWS, Azure' },
+        'Observability for the Choreo SaaS platform, OpenSearch clusters with SSO dashboards, Fluent Bit pipelines, Kubernetes event logs and alerting.',
+      attrs: { org: CL, stack: 'OpenSearch, Fluent Bit, Prometheus, Helm', clouds: 'AWS, Azure' },
       highlights: [],
     },
     {
       id: 'sse',
-      name: 'wso2.seniorSoftwareEngineer',
+      name: 'choreolabs.seniorSoftwareEngineer',
       kind: 'work',
       start: '2026-02',
       end: null,
-      summary: 'Choreo SaaS and OpenChoreo: logs, metrics, traces, alerts and Kubernetes events.',
-      attrs: { org: 'WSO2', focus: 'Choreo SaaS, OpenChoreo' },
+      summary: 'Choreo SaaS and OpenRiti: logs, metrics, traces, alerts and Kubernetes events.',
+      attrs: { org: CL, focus: 'Choreo SaaS, OpenRiti' },
       highlights: [
         { what: 'OpenTelemetry-powered distributed tracing and Kubernetes events', links: [{ label: 'CNCF blog post', href: posts.cncf.href }] },
       ],
     },
     {
       id: 'oc',
-      name: 'openchoreo.maintainer',
+      name: 'openriti.maintainer',
       kind: 'oss',
       start: '2025-10',
       end: null,
-      summary: 'Maintainer of OpenChoreo, an open-source internal developer platform for Kubernetes and a CNCF Sandbox project.',
-      attrs: { project: 'OpenChoreo', foundation: 'CNCF Sandbox', lang: 'Go, TypeScript' },
+      summary: 'Maintainer of OpenRiti, an open-source internal developer platform for Kubernetes and a CNCF Sandbox project.',
+      attrs: { project: OR, foundation: 'CNCF Sandbox', lang: 'Go, TypeScript' },
       highlights: [
         {
           what: 'The observer API and the logs, metrics and tracing modules: OpenSearch, OpenObserve, Prometheus, Azure Log Analytics',

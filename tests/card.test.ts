@@ -11,7 +11,8 @@ describe('curl card', () => {
       [
         '',
         '  akila induranga',
-        '  senior software engineer, wso2 · maintainer, openchoreo',
+        '  senior software engineer, choreo labs (formerly wso2)',
+        '  maintainer, openriti (formerly openchoreo)',
         '  observability · kubernetes · platform engineering',
         '',
         '  email     hello@akila.dev',
@@ -23,6 +24,10 @@ describe('curl card', () => {
         '  ● Ready · OpenToConversations',
       ].join('\n'),
     );
+  });
+
+  it('fits an 80-column terminal', () => {
+    for (const l of lines) expect(l.map((s) => s.text).join('').length).toBeLessThanOrEqual(80);
   });
 
   it('colors terminals with ANSI and never leaks HTML', () => {

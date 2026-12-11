@@ -20,12 +20,14 @@ const attrsOf = (s: Span) => ({ start: formatMonth(s.start), end: s.end ? format
   {
     rows.map(({ span: s, left, width, months, ongoing }) => {
       const open = s.id === openSpan;
+      // org.role: if the name has to wrap, wrap after the dot, not mid-word.
+      const [org, role] = s.name.split('.');
       return (
         <li class="tr" style={`--kind:var(--kind-${s.kind})`}>
           <button type="button" class="tr-row tr-grid" data-span={s.id} aria-expanded={open ? 'true' : 'false'} aria-controls={`tr-${s.id}`}>
             <span class="tr-name">
               <span class="caret" aria-hidden="true">▸</span>
-              <span class="sn">{s.name}</span>
+              <span class="sn">{org}.<wbr />{role}</span>
             </span>
             <span class="mini-track" aria-hidden="true">
               <span class:list={['mini-bar', { ongoing }]} style={`left:${pct(left)};width:${pct(width)}`} />

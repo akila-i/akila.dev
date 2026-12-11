@@ -20,7 +20,8 @@ export function cardLines(p: Profile): CardLine[] {
   return [
     [],
     [{ text: '  ' }, { text: lower(p.name), tone: 'acc' }],
-    [{ text: '  ' + p.roles.map((r) => lower(`${r.title}, ${r.org}`)).join(' · ') }],
+    // One role per line: with "(formerly …)" in the org names, one line would pass 80 columns.
+    ...p.roles.map((r): CardLine => [{ text: '  ' + lower(`${r.title}, ${r.org}`) }]),
     [{ text: '  ' + p.focus.map((f) => f.name.replace(/-/g, ' ')).join(' · ') }],
     [],
     ...links.map((l): CardLine => [{ text: '  ' }, { text: l.label.padEnd(width), tone: 'dim' }, { text: '  ' + l.value }]),

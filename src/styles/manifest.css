@@ -329,7 +329,10 @@
 }
 .tr-grid {
   display: grid;
-  grid-template-columns: 14.5rem minmax(0, 1fr) 5.5rem;
+  /* 17rem fits the longest span name (choreolabs.seniorSoftwareEngineer) on one line on desktop;
+     narrower screens keep room for the track and break the name after its dot. Rows and the
+     axis share the same padding, so the percentage resolves the same and the columns stay aligned. */
+  grid-template-columns: clamp(12rem, 30%, 17rem) minmax(0, 1fr) 5.5rem;
   gap: 1rem;
   align-items: center;
 }
